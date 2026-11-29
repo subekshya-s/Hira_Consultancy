@@ -152,4 +152,20 @@
     dots[0].classList.add("is-active");
     start();
   });
+    // Arriving from another page with #section: start at the top, then scroll down smoothly
+  (function () {
+    const hash = window.location.hash;
+    if (!hash || hash.length < 2) return;
+    let target;
+    try { target = document.querySelector(hash); } catch (e) { return; }
+    if (!target) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.addEventListener("load", () => {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      }, 150);
+    });
+  })();
 })();

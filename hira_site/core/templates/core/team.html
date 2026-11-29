@@ -1,0 +1,41 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Our team &middot; {{ site.company_name }}{% endblock %}
+
+{% block content %}
+<section class="block light" id="team">
+  <div class="wrap">
+    <p class="eyebrow">The people</p>
+    <h1 class="reveal">Our team</h1>
+
+    {% if team_members %}
+    <div class="team-grid" data-stagger>
+      {% for m in team_members %}
+      <article class="team-card">
+        {% if m.photo %}
+          <img class="team-card__photo" src="{{ m.photo.url }}" alt="{{ m.name }}" loading="lazy">
+        {% else %}
+          <div class="team-card__photo team-card__photo--empty"><i class="ti ti-user" aria-hidden="true"></i></div>
+        {% endif %}
+        <h3>{{ m.name }}</h3>
+        <p class="team-card__role">{{ m.role }}</p>
+        {% if m.intro %}<p class="team-card__intro">{{ m.intro }}</p>{% endif %}
+        {% if m.linkedin_url %}
+        <a class="team-card__link" href="{{ m.linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ m.name }} on LinkedIn">
+          <i class="ti ti-brand-linkedin" aria-hidden="true"></i> LinkedIn
+        </a>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+      <p class="muted">Our team details are coming soon.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+{% endblock %}
