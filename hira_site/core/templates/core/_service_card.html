@@ -7,6 +7,6 @@
   <div class="service-card__body">
     <h3><a href="{% url 'service_detail' service.slug %}">{{ service.title }}</a></h3>
     <p>{{ service.description }}</p>
-    <a href="{% url 'work' %}?service={{ service.slug }}" class="service-card__link">Explore Projects &rarr;</a>
+    <a href="{% url 'work' %}?service={{ service.slug }}#work-filter" class="service-card__link">Explore Projects &rarr;</a>
   </div>
 </article>

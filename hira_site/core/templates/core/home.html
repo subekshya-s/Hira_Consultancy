@@ -24,7 +24,7 @@
     <p class="lead">{{ site.hero_text }}</p>
     <div class="actions">
       <a class="btn btn-primary" href="#services">Our services</a>
-      <a class="btn btn-outline" href="{% url 'work' %}">View projects</a>
+      <a class="btn btn-outline" href="{% url 'work' %}#work-filter">View projects</a>
       </div>
    </div>
 </section>
@@ -136,20 +136,32 @@
       <p>No services yet. Add them in the admin panel.</p>
       {% endfor %}
     </div>
+    <p style="margin-top:32px;">
+      <a class="btn btn-blue" href="{% url 'service_list' %}">View all services</a>
+    </p>
   </div>
 </section>
 
-<section class="block dark">
+{% if instruments %}
+<section class="block dark" id="technologies">
   <div class="wrap">
-    <h2 class ="reveal">How we work</h2>
-    <div class="grid steps" data-stagger>
-      <div class="step"><h3>1. Consult</h3><p>Site visit, requirements and a clear scope.</p></div>
-      <div class="step"><h3>2. Design</h3><p>Drawings and calculations agreed with you.</p></div>
-      <div class="step"><h3>3. Estimate</h3><p>Transparent quantities, costs and schedule.</p></div>
-      <div class="step"><h3>4. Supervise</h3><p>Site checks until the work is complete.</p></div>
+    <p class="eyebrow">Our equipment</p>
+    <h2 class="reveal">Technologies we use</h2>
+    <div class="instrument-grid" data-stagger>
+      {% for item in instruments %}
+      <article class="instrument-card">
+        <img src="{{ item.photo.url }}" alt="{{ item.name }}" loading="lazy">
+        <div class="instrument-card__body">
+          {% if item.category %}<p class="instrument-card__cat">{{ item.category }}</p>{% endif %}
+          <h3>{{ item.name }}</h3>
+          {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
     </div>
   </div>
 </section>
+{% endif %}
 
 
 
@@ -165,8 +177,8 @@
 {% if partners %}
 <section class="block light">
   <div class="wrap">
-    <h2 class="h-small reveal">Clients &amp; partners</h2>
-    <div class="grid logos">
+    <p class="eyebrow">Trusted by</p>
+    <h2 class="h-small reveal">Companies we have worked with</h2>    <div class="grid logos">
       {% for partner in partners %}
       <div class="logo-box"><img src="{{ partner.logo.url }}" alt="{{ partner.name }}"></div>
       {% endfor %}

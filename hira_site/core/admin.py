@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Partner, Project, QuoteRequest, Service, SiteSettings, Stat,AboutPhoto
+from .models import Partner, Project, QuoteRequest, Service, SiteSettings, Stat,AboutPhoto,TeamMember,Instrument
 
 admin.site.site_header = "Hira Engineering Consultancy admin"
 admin.site.site_title = "Hira admin"
@@ -53,4 +53,18 @@ class QuoteRequestAdmin(admin.ModelAdmin):
 @admin.register(AboutPhoto)
 class AboutPhotoAdmin(admin.ModelAdmin):
     list_display = ("__str__","order")
+    list_editable = ("order",)
+
+
+@admin.register(TeamMember)
+class TeamMemberAdmin(admin.ModelAdmin):
+    list_display = ("name","role","order")
+    list_editable = ("order",)
+
+
+
+
+@admin.register(Instrument)
+class InstrumentAdmin(admin.ModelAdmin):
+    list_display = ("name", "category", "order")
     list_editable = ("order",)

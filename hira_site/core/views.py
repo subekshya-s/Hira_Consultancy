@@ -3,7 +3,7 @@ from django.shortcuts import redirect, render,get_object_or_404
 from django.urls import reverse
 from django.db.models import Count
 from .forms import QuoteRequestForm
-from .models import Partner, Project, Service, SiteSettings, Stat,AboutPhoto
+from .models import Partner, Project, Service, SiteSettings, Stat,AboutPhoto,TeamMember,Instrument
 
 
 def home(request):
@@ -32,6 +32,9 @@ def home(request):
         "map_points": map_points,
         "form": form,
         "about_photos": AboutPhoto.objects.all(),
+        "team_members": TeamMember.objects.all(),
+        "instruments" : Instrument.objects.all(),
+
     }
     return render(request, "core/home.html", context)
 
@@ -72,6 +75,7 @@ def work(request):
         "total": Project.objects.count(),
         "view": view,
         "map_points": map_points,
+        
     }
     return render(request, "core/work.html", context)
 
@@ -99,3 +103,10 @@ def project_detail(request, pk):
         "map_points": map_points,
     }
     return render(request, "core/project_detail.html", context)
+
+def team(request):
+    context = {
+        "site": SiteSettings.load(),
+        "team_members": TeamMember.objects.all(),
+    }
+    return render(request, "core/team.html", context)

@@ -141,3 +141,33 @@ class AboutPhoto(models.Model):
 
     def __str__(self):
         return self.caption or f"Photo {self.pk}"
+
+
+class TeamMember(models.Model):
+    name = models.CharField(max_length=100)
+    role = models.CharField(max_length=100,help_text="For example: Survey Engineer")
+    intro = models.CharField(max_length=240,blank=True,help_text="One or two short sentences.")
+    photo = models.ImageField(upload_to="team/",blank=True)
+    linkedin_url = models.URLField(blank=True, help_text="Full link, e.g. https://www.linkedin.com/in/name")
+    order = models.PositiveSmallIntegerField(default=0,help_text="Lower numbers appear first.")
+
+    class Meta:
+        ordering = ["order","id"]
+        verbose_name = "Team member"
+
+    def __str__(self):
+        return self.name
+
+
+class Instrument(models.Model):
+    name = models.CharField(max_length=120)
+    category = models.CharField(max_length=80,blank=True,help_text="e.g. SUrveying ,UAV")
+    description = models.CharField(max_length=200,blank=True)
+    photo = models.ImageField(upload_to="instruments/")
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order","name"]
+
+    def __str__(self):
+        return self.name

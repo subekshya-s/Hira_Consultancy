@@ -15,7 +15,7 @@
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="{% url 'home' %}">
+      <a class="brand" href="{% url 'home' %}#top">
         <img src="{% static 'core/img/hira_logo.jpg' %}" alt="{{ site.company_name }} logo" width="60" height="60">
         <span>
           <span class="brand-name">Hira</span>
@@ -23,11 +23,12 @@
         </span>
       </a>
       <nav class="nav" aria-label="Main">
-        <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'service_list' %}">Services</a>
-        <a href="{% url 'work' %}">Our projects</a>
+        <a href="{% url 'home' %}#top">Home</a>
+        <a href="{% url 'home' %}#services">Services</a>
+        <a href="{% url 'work' %}#work-filter">Our projects</a>
         <a href="{% url 'home' %}#map">Locations</a>
         <a href="{% url 'home' %}#contact">Contact</a>
+        <a href="{% url 'team' %}">Team</a>
       </nav>
       <a class="btn btn-blue" href="{% url 'home' %}#contact">Request a quote</a>
     </div>

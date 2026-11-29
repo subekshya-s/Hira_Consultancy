@@ -14,8 +14,8 @@
     <h1 class="work-title">{% if active %}{{ active.title }}{% else %}Our projects{% endif %}</h1>
     <p class="muted lead">Browse our projects by service and see where we have worked.</p>
 
-    <div class="work-tree">
-      <a href="{% url 'work' %}{% if view == 'map' %}?view=map{% endif %}"
+    <div class="work-tree" id="work-filter">
+      <a href="{% url 'work' %}{% if view == 'map' %}?view=map{% endif %}#work-filter"
          class="tree-root{% if not active %} is-active{% endif %}">
         <span class="tree-root__icon"><i class="ti ti-folders" aria-hidden="true"></i></span>
         <span class="tree-root__label">Our projects</span>

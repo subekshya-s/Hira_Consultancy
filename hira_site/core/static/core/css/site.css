@@ -464,3 +464,64 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
   .about-intro { order: 2; padding: 22px 20px 10px; }
   .about-left .about-slider { order: 3; }
 }
+
+/* ===== Our team ===== */
+.team-grid {
+  display: grid; gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.team-card {
+  background: #fff; border: 1px solid var(--card-line);
+  border-radius: 20px; padding: 30px 24px 26px; text-align: center;
+  box-shadow: 0 6px 24px rgba(11, 18, 48, .06);
+}
+.team-card__photo {
+  width: 128px; height: 128px; margin: 0 auto 18px; display: block;
+  border-radius: 50%; object-fit: cover; object-position: center top;
+  border: 4px solid #E4E9F7;
+}
+.team-card__photo--empty {
+  display: flex; align-items: center; justify-content: center;
+  background: #E4E9F7; color: var(--blue); font-size: 48px;
+}
+.team-card h3 { color: var(--ink); font-size: 20px; margin-bottom: 4px; }
+.team-card__role { color: var(--blue); font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+.team-card__intro { color: var(--ink-muted); font-size: 15px; line-height: 1.65; margin-bottom: 0; }
+.team-card__link {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
+  padding: 8px 16px; border-radius: 999px; text-decoration: none;
+  background: #E4E9F7; color: var(--blue); font-size: 14px; font-weight: 600;
+  transition: background .2s, color .2s;
+}
+.team-card__link:hover { background: var(--blue); color: #fff; opacity: 1; }
+.team-card__link i { font-size: 18px; }
+
+
+.instrument-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+.instrument-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.instrument-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+.instrument-card__body { padding: 16px; }
+.instrument-card__cat {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin: 0 0 4px;
+}
+.instrument-card h3 { margin: 0 0 6px; }
+.instrument-card p:last-child { margin-bottom: 0; }
